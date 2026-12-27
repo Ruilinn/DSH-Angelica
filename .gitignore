@@ -1,0 +1,14 @@
+node_modules/
+*.tsbuildinfo
+test-results/
+*.tgz
+*.zip
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal
+.credentials.yaml
+.dsh-home/
+/release/
