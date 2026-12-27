@@ -3,7 +3,7 @@ import { copyFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { DEFAULT_ROOT } from './config.js';
+import { getDefaultWatchDbPath } from './config.js';
 import {
   getConcept,
   getSetting,
@@ -19,7 +19,6 @@ const CURSOR_KEY = 'watch_sync_cursor';
 const WATCH_SOURCE_ID = 'apple_watch';
 const WATCH_TABLE = 'health_samples_eav';
 const CONTAINER_WATCH_DIR = '/app/watch-data';
-const DEFAULT_WATCH_DB = path.resolve(DEFAULT_ROOT, 'HiMe', 'data', 'watch', 'watch.db');
 
 interface WatchRow {
   id: number;
@@ -122,7 +121,10 @@ export function snapshotWatchDatabase(config: ResolvedConfig): WatchSnapshot | n
   const tempDir = mkdtempSync(path.join(os.tmpdir(), 'angelica-watch-'));
   let mode: WatchSnapshotMode = 'host-copy';
   try {
-    const containerWatch = samePath(config.watchDbPath, DEFAULT_WATCH_DB);
+    const containerWatch = samePath(
+      config.watchDbPath,
+      getDefaultWatchDbPath(config.dataDir),
+    );
     if (containerWatch) {
       let running = false;
       try {
