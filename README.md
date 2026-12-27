@@ -116,9 +116,9 @@ Angelica 的多 Agent 架构受 Google Research、Google DeepMind 等机构作�
 
 Angelica 会复制数据库及必要的 WAL／SHM 文件后再读取，避免直接操作 WatchExporter 正在使用的数据库；同步过程不会修改 HiMe 的原始健康数据。
 
-HiMe 使用 [PolyForm Noncommercial License 1.0.1](https://polyformproject.org/licenses/noncommercial/1.0.1)。分发包含 HiMe 代码或衍生内容的版本时，请遵守其非商业使用及声明要求。
+HiMe 使用 [PolyForm Noncommercial License 1.0.1](https://polyformproject.org/licenses/noncommercial/1.0.0)。分发包含 HiMe 代码或衍生内容的版本时，请遵守其非商业使用及声明要求。
 
-Angelica 整体采用 [PolyForm Noncommercial License 1.0.1](LICENSE)，仅限非商业用途。本项目属于源码可见（source-available）软件，并非 OSI 定义的开源软件；完整条款和版权声明显示于 [LICENSE](LICENSE)。
+Angelica 整体采用 [PolyForm Noncommercial License 1.0.0](LICENSE)，仅限非商业用途。本项目属于源码可见（source-available）软件，并非 OSI 定义的开源软件；完整条款和版权声明显示于 [LICENSE](LICENSE)。
 
 > Required Notice: Copyright 2026 HiMe Organisation (https://github.com/thinkwee/HiMe)
 
