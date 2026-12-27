@@ -2,7 +2,7 @@
 
 > 本地优先的个人健康管理 DSH 插件：每日总览、健康记录、饮食与运动管理、每周复盘，以及角色化 Agent 助手。
 
-当前版本：**1.0.0**
+当前版本：**1.0.1**
 
 内部包名与插件 ID：`dsh-angelica`
 
@@ -27,7 +27,7 @@ DSH 要求：`>=0.2.1-rc.2`
 在 GitHub 仓库的 **Releases** 页面下载最新版本的 `.tgz` 安装包，例如：
 
 ```text
-DSH-Angelica-phms-v1.0.0.tgz
+DSH-Angelica-phms-v1.0.1.tgz
 ```
 
 ### 2. 安装到 DSH
@@ -35,7 +35,7 @@ DSH-Angelica-phms-v1.0.0.tgz
 可以通过 DSH 的插件管理功能安装，或使用与当前 DSH 版本对应的命令行安装方式：
 
 ```powershell
-dsh plugin add "下载目录\DSH-Angelica-phms-v1.0.0.tgz"
+dsh plugin add "下载目录\DSH-Angelica-phms-v1.0.1.tgz"
 ```
 
 如果需要安装到指定 DSH profile，请使用当前 DSH 版本支持的 `--profile` 参数。
@@ -50,16 +50,16 @@ dsh plugin add "下载目录\DSH-Angelica-phms-v1.0.0.tgz"
 
 | 配置项 | 环境变量 | 用途 |
 | --- | --- | --- |
-| `dataDir` | `ANGELICA_DATA_DIR` | Angelica 数据目录 |
+| `dataDir` | `ANGELICA_DATA_DIR` | Angelica 数据目录；默认使用当前用户的应用数据目录 |
 | `databasePath` | `ANGELICA_DB_PATH` | SQLite 主数据库路径；默认位于数据目录下 |
 | `filesDir` | — | 附件目录；默认位于数据目录下 |
 | `timezone` | `ANGELICA_TIMEZONE` | IANA 时区，例如 `Asia/Shanghai`；默认读取系统时区 |
-| `watchDbPath` | `HIME_WATCH_DB_PATH` | HiMe `watch.db` 的路径 |
+| `watchDbPath` | `HIME_WATCH_DB_PATH` | HiMe `watch.db` 的路径；默认为 `~/.hime/data/watch/watch.db` |
 | `watchPollSeconds` | `ANGELICA_WATCH_POLL_SECONDS` | Watch 轮询间隔，默认 30 秒，最小 5 秒 |
-| `dockerExe` | `ANGELICA_DOCKER_EXE` | Docker CLI 路径，用于安全读取容器中的 Watch 数据 |
+| `dockerExe` | `ANGELICA_DOCKER_EXE` | Docker CLI 路径；默认从 PATH 查找 `docker` |
 | `watchContainer` | `ANGELICA_WATCH_CONTAINER` | WatchExporter 容器名，默认 `hime-watch-exporter` |
 
-> **部署提示**：1.0.0 的部分默认路径仍沿用原始开发环境。在其他电脑上安装时，请明确设置 `dataDir`；需要 Apple Watch 同步时，还应设置 `watchDbPath`、`dockerExe` 和 `watchContainer`。不使用 Watch 同步时，可以保持后台轮询关闭，仅使用页面记录和其他已有数据。
+> **部署提示**：Windows 默认数据目录为 `%LOCALAPPDATA%\Angelica`，macOS 为 `~/Library/Application Support/Angelica`，其他系统为 `${XDG_DATA_HOME:-~/.local/share}/angelica`。检测到旧版默认数据库且新目录尚无数据库时，会自动沿用旧目录，避免已有数据看似消失。需要 Apple Watch 同步时，请按实际部署设置 `watchDbPath`；Docker 不在 PATH 中时还应设置 `dockerExe`。不使用 Watch 同步时，可以保持后台轮询关闭。
 
 ## 快速开始
 
@@ -116,9 +116,9 @@ Angelica 的多 Agent 架构受 Google Research、Google DeepMind 等机构作�
 
 Angelica 会复制数据库及必要的 WAL／SHM 文件后再读取，避免直接操作 WatchExporter 正在使用的数据库；同步过程不会修改 HiMe 的原始健康数据。
 
-HiMe 使用 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)。分发包含 HiMe 代码或衍生内容的版本时，请遵守其非商业使用及声明要求。
+HiMe 使用 [PolyForm Noncommercial License 1.0.1](https://polyformproject.org/licenses/noncommercial/1.0.1)。分发包含 HiMe 代码或衍生内容的版本时，请遵守其非商业使用及声明要求。
 
-Angelica 整体采用 [PolyForm Noncommercial License 1.0.0](LICENSE)，仅限非商业用途。本项目属于源码可见（source-available）软件，并非 OSI 定义的开源软件；完整条款和版权声明显示于 [LICENSE](LICENSE)。
+Angelica 整体采用 [PolyForm Noncommercial License 1.0.1](LICENSE)，仅限非商业用途。本项目属于源码可见（source-available）软件，并非 OSI 定义的开源软件；完整条款和版权声明显示于 [LICENSE](LICENSE)。
 
 > Required Notice: Copyright 2026 HiMe Organisation (https://github.com/thinkwee/HiMe)
 
@@ -131,7 +131,7 @@ Angelica 与 HiMe 是相互独立的项目；本致谢不代表 HiMe 对本插�
 - 环境数据和正式医疗资料尚未接入。
 - 当前没有新的小米数据导入入口，历史导入数据仍可按现有规则读取。
 - 周报需要手动或通过 Agent 生成，没有定时自动生成入口。
-- 1.0.0 已验收周报解读与草案的存储、审批和页面流程，但真实模型生成与保存的完整端到端链路仍需进一步实测。
+- 1.0.1 已验收周报解读与草案的存储、审批和页面流程，但真实模型生成与保存的完整端到端链路仍需进一步实测。
 
 如出现胸痛、呼吸困难、意识异常、剧烈头痛或严重出血等紧急情况，请立即联系当地急救服务或前往急诊，不要等待 Agent 回复。
 
@@ -158,4 +158,4 @@ npm run test:package
 
 ---
 
-**DSH-Angelica-phms 1.0.0** · 本地优先 · 数据缺失不补零 · 相关不等于因果 · 写入需审批
+**DSH-Angelica-phms 1.0.1** · 本地优先 · 数据缺失不补零 · 相关不等于因果 · 写入需审批
