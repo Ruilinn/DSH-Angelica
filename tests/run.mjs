@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-for (const script of ['report-api.mjs', 'backup-restore.mjs', 'package.mjs']) {
+for (const script of ['config.mjs', 'report-api.mjs', 'backup-restore.mjs', 'package.mjs']) {
   const result = spawnSync(process.execPath, [path.join(scriptDir, script)], {
     cwd: path.resolve(scriptDir, '..'),
     stdio: 'inherit',
