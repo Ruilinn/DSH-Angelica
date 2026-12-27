@@ -21,7 +21,7 @@ assert.equal(manifest.name, 'dsh-angelica');
 assert.equal(manifest.version, '1.0.0');
 const files = manifest.files.map((file) => file.path);
 for (const required of [
-  'package.json', 'cordis.patch.yml', 'icon.svg', 'README.md',
+  'package.json', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE',
   'lib/index.js', 'lib/client.js', 'lib/role-policy-plugin.js',
   'locale/en.json', 'locale/zh.json',
 ]) assert.ok(files.includes(required), `missing package file: ${required}`);

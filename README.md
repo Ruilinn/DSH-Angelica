@@ -118,6 +118,8 @@ Angelica 会复制数据库及必要的 WAL／SHM 文件后再读取，避免直
 
 HiMe 使用 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)。分发包含 HiMe 代码或衍生内容的版本时，请遵守其非商业使用及声明要求。
 
+Angelica 整体采用 [PolyForm Noncommercial License 1.0.0](LICENSE)，仅限非商业用途。本项目属于源码可见（source-available）软件，并非 OSI 定义的开源软件；完整条款和版权声明显示于 [LICENSE](LICENSE)。
+
 > Required Notice: Copyright 2026 HiMe Organisation (https://github.com/thinkwee/HiMe)
 
 Angelica 与 HiMe 是相互独立的项目；本致谢不代表 HiMe 对本插件提供官方背书或技术支持。

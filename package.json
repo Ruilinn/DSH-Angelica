@@ -2,6 +2,7 @@
   "name": "dsh-angelica",
   "version": "1.0.0",
   "private": true,
+  "license": "PolyForm-Noncommercial-1.0.0",
   "type": "module",
   "description": "DSH-Angelica-phms — local-first personal health management DSH plugin",
   "main": "lib/index.js",
