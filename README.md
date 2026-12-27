@@ -104,6 +104,24 @@ dsh plugin add "下载目录\DSH-Angelica-phms-v1.0.0.tgz"
 - 请定期备份数据库，不要直接编辑正在使用的数据库文件。
 - 发布或分享源码前，请检查并排除数据库、凭据、令牌、真实健康数据、测试 profile 和本机备份。
 
+## 设计参考、致谢与许可
+
+Angelica 的多 Agent 架构受 Google Research、Google DeepMind 等机构作者发表的 **《The anatomy of a personal health agent》** 启发，参考其数据科学、健康领域专家、健康教练三类专业角色，以及由协调器分派任务并整合结果的设计思路。Angelica 围绕本地 DSH 环境、个人健康数据与 HiMe 接入链路进行了独立实现。
+
+论文引用：Heydari, A. A., Gu, K., Srinivas, V., et al. *The anatomy of a personal health agent*. **Nature** (2026). [https://doi.org/10.1038/s41586-026-11161-8](https://doi.org/10.1038/s41586-026-11161-8)。
+
+感谢论文作者公开这一设计框架。该参考不代表 Google、论文作者或出版方对本插件提供官方背书或技术支持。
+
+感谢 [HiMe](https://github.com/thinkwee/HiMe) 项目、HiMe Organisation 及其贡献者。Angelica 的 Apple Watch 数据接入参考了 HiMe 的 iOS 指标定义与 WatchExporter 实现，并通过读取 `watch.db` 快照中的 `health_samples_eav` 表完成增量同步、单位换算和本地存储。
+
+Angelica 会复制数据库及必要的 WAL／SHM 文件后再读取，避免直接操作 WatchExporter 正在使用的数据库；同步过程不会修改 HiMe 的原始健康数据。
+
+HiMe 使用 [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0)。分发包含 HiMe 代码或衍生内容的版本时，请遵守其非商业使用及声明要求。
+
+> Required Notice: Copyright 2026 HiMe Organisation (https://github.com/thinkwee/HiMe)
+
+Angelica 与 HiMe 是相互独立的项目；本致谢不代表 HiMe 对本插件提供官方背书或技术支持。
+
 ## 当前边界
 
 - 本插件不是医疗器械，不能替代医生诊断、治疗或急救。
