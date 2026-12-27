@@ -18,7 +18,7 @@ const packed = spawnSync(command, args, {
 assert.equal(packed.status, 0, packed.error?.stack || packed.stderr || packed.stdout);
 const [manifest] = JSON.parse(packed.stdout);
 assert.equal(manifest.name, 'dsh-angelica');
-assert.equal(manifest.version, '1.0.1');
+assert.equal(manifest.version, '1.0.2');
 const files = manifest.files.map((file) => file.path);
 for (const required of [
   'package.json', 'cordis.patch.yml', 'icon.svg', 'README.md', 'LICENSE',
